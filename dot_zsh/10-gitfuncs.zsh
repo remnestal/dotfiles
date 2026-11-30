@@ -47,14 +47,48 @@ gl() {
     "${pager[@]}"
 }
 
-# Git diff
+# Git diff. Without a revision, shows the current branch's whole change:
+# everything since it left the default branch, committed or not. Flags such as
+# --stat, and paths after --, keep that default. --staged shows what the next
+# commit holds, as `git diff --staged` does. Any other argument goes to git diff
+# as it is, so `gd A B` works as usual. -y or --side shows it side by side
+# through delta.
 gd() {
-  git diff "$@"
-}
+  local side=0 branch=1 arg
+  local -a args
+  for arg in "$@"; do
+    case $arg in
+      -y|--side) side=1 ;;
+      *) args+=("$arg") ;;
+    esac
+  done
 
-# Git diff staged changes
-gsd() {
-  git diff --staged "$@"
+  # A revision is any non-flag argument before --. --staged and --cached
+  # compare with HEAD, so they turn the default off too.
+  for arg in "${args[@]}"; do
+    [[ $arg == -- ]] && break
+    [[ $arg == --staged || $arg == --cached ]] && { branch=0; break; }
+    [[ $arg == -* ]] || { branch=0; break; }
+  done
+
+  if (( branch )); then
+    local default base
+    default=$(git symbolic-ref --quiet --short refs/remotes/origin/HEAD 2>/dev/null) || default=main
+    base=$(git merge-base "$default" HEAD 2>/dev/null) && args=("$base" "${args[@]}")
+  fi
+
+  # Git pages with LESS=FRX, and the X leaves the diff on screen after quitting.
+  # Without it, less uses the alternate screen; a diff that fits still prints.
+  if (( side )); then
+    if ! command -v delta >/dev/null; then
+      echo "gd: --side needs delta (brew install git-delta)" >&2
+      return 1
+    fi
+    # Delta wraps a long line twice by default, then truncates it.
+    LESS=FR git -c core.pager='delta --side-by-side --wrap-max-lines=unlimited' diff "${args[@]}"
+  else
+    LESS=FR git diff "${args[@]}"
+  fi
 }
 
 # Git add
