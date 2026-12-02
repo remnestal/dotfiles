@@ -26,4 +26,8 @@ external state, and `-race` when touching concurrency.
 
 `golangci-lint --fix` and `gofumpt -w` rewrite source — re-read files after.
 
+## Worktrees
+
+Create worktrees with the EnterWorktree tool, never with `git worktree add`.
+
 @~/.local/share/dotfiles/claude/local.md

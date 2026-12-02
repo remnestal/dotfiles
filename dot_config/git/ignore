@@ -1,0 +1,5 @@
+# Global gitignore. git reads ~/.config/git/ignore when core.excludesFile is
+# unset, so dot_gitconfig needs no entry for it.
+
+# Claude Code worktrees, created inside the repo by EnterWorktree.
+.claude/worktrees/

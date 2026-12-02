@@ -50,6 +50,7 @@ prefer editing `~/projects/dotfiles` directly.
     dot_claude/        -> ~/.claude/   (CLAUDE.md, settings, statusline)
     private_dot_ssh/   -> ~/.ssh/      (forge hosts only)
     dot_config/task/   -> ~/.config/task/Taskfile.yml
+    dot_config/git/    -> ~/.config/git/ignore   (global gitignore)
 
 ## Git keys
 
