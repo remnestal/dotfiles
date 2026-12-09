@@ -1,6 +1,8 @@
 {
+  "attribution": {
+    "sessionUrl": false
+  },
   "permissions": {
-    "defaultMode": "plan",
     "allow": [
       "Bash(go build ./...)",
       "Bash(go vet ./...)",
@@ -21,10 +23,10 @@
     ],
     "deny": [
       "Bash(go env -w:*)"
-    ]
+    ],
+    "defaultMode": "plan"
   },
   "model": "opus",
-  "autoCompactEnabled": false,
   "statusLine": {
     "type": "command",
     "command": "~/.claude/statusline.py",
@@ -33,10 +35,13 @@
   "enabledPlugins": {
     "gopls-lsp@claude-plugins-official": true
   },
-  "attribution": {
-    "sessionUrl": false
-  },
   "effortLevel": "medium",
+  "modelSettings": {
+    "claude-opus-5-5": {
+      "effortLevel": "high"
+    }
+  },
   "advisorModel": "opus",
-  "tui": "fullscreen"
+  "tui": "fullscreen",
+  "autoCompactEnabled": false
 }
