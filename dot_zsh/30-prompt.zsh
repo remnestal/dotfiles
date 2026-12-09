@@ -89,3 +89,11 @@ _prompt_precmd() {
 
 add-zsh-hook preexec _prompt_preexec
 add-zsh-hook precmd _prompt_precmd
+
+# Reset the background tint set by ~/.claude/hooks/term-color.sh, in case
+# Claude exited without running its SessionEnd hook.
+_prompt_reset_bg() {
+  [[ $TERM_PROGRAM == iTerm.app ]] && print -n '\e]111\a'
+}
+
+add-zsh-hook precmd _prompt_reset_bg
